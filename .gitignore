@@ -36,3 +36,7 @@ Thumbs.db
 # Temporary files
 *.tmp
 *.temp
+*.txt
+
+# Garbled artifacts
+backend/DbCreator*
