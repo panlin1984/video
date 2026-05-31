@@ -1,0 +1,6 @@
+@VideoHub.Api_HostAddress = http://localhost:5280
+
+GET {{VideoHub.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

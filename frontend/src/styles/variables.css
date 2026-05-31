@@ -1,0 +1,230 @@
+/* ===========================================
+   VideoHub Design System — Base (Dark Cinematic)
+   This is the default theme. Also scoped to
+   [data-theme="dark-cinematic"] for switching.
+   =========================================== */
+
+:root,
+[data-theme="dark-cinematic"] {
+  /* ===== Typography ===== */
+  --font-display: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', Monaco, 'Cascadia Code', monospace;
+
+  /* ===== Colors — Core ===== */
+  --color-bg-primary: #0c0c14;
+  --color-bg-secondary: #12121c;
+  --color-bg-tertiary: #19192a;
+  --color-bg-elevated: rgba(28, 28, 48, 0.85);
+  --color-bg-glass: rgba(255, 255, 255, 0.03);
+  --color-bg-glass-hover: rgba(255, 255, 255, 0.06);
+  --color-bg-card: rgba(22, 22, 38, 0.9);
+
+  /* ===== Colors — Text ===== */
+  --color-text-primary: #f0f0f5;
+  --color-text-secondary: #9898b0;
+  --color-text-tertiary: #656580;
+  --color-text-inverse: #0c0c14;
+  --color-text-link: #818cf8;
+  --color-text-link-hover: #a5b4fc;
+
+  /* ===== Colors — Accent ===== */
+  --color-accent: #6366f1;
+  --color-accent-hover: #818cf8;
+  --color-accent-active: #4f46e5;
+  --color-accent-soft: rgba(99, 102, 241, 0.12);
+  --color-accent-glow: rgba(99, 102, 241, 0.3);
+
+  /* ===== Colors — Semantic ===== */
+  --color-success: #10b981;
+  --color-success-soft: rgba(16, 185, 129, 0.12);
+  --color-warning: #f59e0b;
+  --color-warning-soft: rgba(245, 158, 11, 0.12);
+  --color-danger: #ef4444;
+  --color-danger-soft: rgba(239, 68, 68, 0.12);
+  --color-info: #3b82f6;
+  --color-info-soft: rgba(59, 130, 246, 0.12);
+
+  /* ===== Colors — Surface ===== */
+  --color-surface: rgba(255, 255, 255, 0.04);
+  --color-surface-hover: rgba(255, 255, 255, 0.07);
+  --color-border: rgba(255, 255, 255, 0.06);
+  --color-border-hover: rgba(255, 255, 255, 0.12);
+  --color-border-active: rgba(99, 102, 241, 0.4);
+
+  /* ===== Shadows ===== */
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.5);
+  --shadow-xl: 0 16px 48px rgba(0, 0, 0, 0.6);
+  --shadow-glow: 0 0 24px var(--color-accent-glow);
+  --shadow-glow-sm: 0 0 12px rgba(99, 102, 241, 0.15);
+
+  /* ===== Border Radius ===== */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* ===== Spacing ===== */
+  --space-2xs: 2px;
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+  --space-3xl: 64px;
+
+  /* ===== Transitions ===== */
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-base: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 400ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-bounce: 500ms cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* ===== Z-Index ===== */
+  --z-header: 100;
+  --z-sidebar: 200;
+  --z-overlay: 300;
+  --z-modal: 400;
+  --z-toast: 500;
+
+  /* ===== Layout ===== */
+  --header-height: 64px;
+  --sidebar-width: 240px;
+  --max-content-width: 1320px;
+}
+
+/* ===== Element Plus Theme Overrides ===== */
+:root,
+[data-theme="dark-cinematic"] {
+  /* Override Element Plus variables — for dark theme */
+  --el-color-primary: var(--color-accent);
+  --el-color-primary-light-3: var(--color-accent-hover);
+  --el-color-primary-light-5: rgba(99, 102, 241, 0.35);
+  --el-color-primary-light-7: rgba(99, 102, 241, 0.25);
+  --el-color-primary-light-8: rgba(99, 102, 241, 0.18);
+  --el-color-primary-light-9: rgba(99, 102, 241, 0.12);
+  --el-color-primary-dark-2: #4f46e5;
+
+  --el-color-success: var(--color-success);
+  --el-color-warning: var(--color-warning);
+  --el-color-danger: var(--color-danger);
+  --el-color-error: var(--color-danger);
+  --el-color-info: var(--color-info);
+
+  --el-bg-color: var(--color-bg-primary);
+  --el-bg-color-overlay: var(--color-bg-tertiary);
+  --el-bg-color-page: var(--color-bg-secondary);
+  --el-text-color-primary: var(--color-text-primary);
+  --el-text-color-regular: var(--color-text-secondary);
+  --el-text-color-secondary: var(--color-text-tertiary);
+  --el-text-color-placeholder: var(--color-text-tertiary);
+  --el-text-color-disabled: rgba(255, 255, 255, 0.2);
+  --el-border-color: var(--color-border);
+  --el-border-color-light: var(--color-border);
+  --el-border-color-lighter: rgba(255, 255, 255, 0.04);
+  --el-border-color-extra-light: rgba(255, 255, 255, 0.02);
+  --el-fill-color: var(--color-surface);
+  --el-fill-color-light: var(--color-surface-hover);
+  --el-fill-color-lighter: rgba(255, 255, 255, 0.02);
+  --el-fill-color-blank: var(--color-bg-tertiary);
+  --el-fill-color-dark: rgba(255, 255, 255, 0.08);
+  --el-color-white: var(--color-bg-tertiary);
+  --el-color-black: #f0f0f5;
+  --el-border-radius-base: var(--radius-sm);
+  --el-border-radius-small: var(--radius-xs);
+  --el-border-radius-round: var(--radius-full);
+  --el-font-size-base: 14px;
+  --el-font-size-small: 12px;
+  --el-font-size-large: 16px;
+  --el-font-family: var(--font-body);
+  --el-transition-duration: 0.25s;
+  --el-transition-function-ease-in-out-bezier: cubic-bezier(0.4, 0, 0.2, 1);
+  --el-box-shadow: var(--shadow-sm);
+  --el-box-shadow-light: var(--shadow-xs);
+  --el-box-shadow-lighter: 0 1px 2px rgba(0,0,0,0.2);
+  --el-box-shadow-dark: var(--shadow-lg);
+
+  /* Menu overrides */
+  --el-menu-bg-color: transparent;
+  --el-menu-hover-bg-color: var(--color-surface);
+  --el-menu-active-color: var(--color-accent);
+  --el-menu-text-color: var(--color-text-secondary);
+  --el-menu-hover-text-color: var(--color-text-primary);
+
+  /* Table overrides */
+  --el-table-bg-color: transparent;
+  --el-table-tr-bg-color: transparent;
+  --el-table-header-bg-color: rgba(255,255,255,0.02);
+  --el-table-row-hover-bg-color: rgba(255,255,255,0.04);
+  --el-table-border-color: var(--color-border);
+  --el-table-text-color: var(--color-text-primary);
+  --el-table-header-text-color: var(--color-text-secondary);
+
+  /* Tag overrides */
+  --el-tag-bg-color: var(--color-surface);
+
+  /* Card overrides */
+  --el-card-bg-color: var(--color-bg-card);
+  --el-card-border-color: var(--color-border);
+  --el-card-padding: 20px;
+
+  /* Dialog overrides */
+  --el-dialog-bg-color: var(--color-bg-tertiary);
+  --el-dialog-border-color: var(--color-border);
+  --el-dialog-box-shadow: var(--shadow-xl);
+
+  /* Divider */
+  --el-divider-border-color: var(--color-border);
+
+  /* Input */
+  --el-input-bg-color: var(--color-surface);
+  --el-input-border-color: var(--color-border);
+  --el-input-hover-border-color: var(--color-border-hover);
+  --el-input-focus-border-color: var(--color-accent);
+  --el-input-text-color: var(--color-text-primary);
+  --el-input-placeholder-color: var(--color-text-tertiary);
+
+  /* Select */
+  --el-select-bg-color: var(--color-surface);
+  --el-select-border-color-hover: var(--color-border-hover);
+  --el-select-input-focus-border-color: var(--color-accent);
+  --el-select-dropdown-bg-color: var(--color-bg-tertiary);
+  --el-select-dropdown-border-color: var(--color-border);
+  --el-select-option-hover-bg: var(--color-surface);
+  --el-select-option-selected-bg: var(--color-accent-soft);
+
+  /* Button */
+  --el-button-bg-color: var(--color-surface);
+  --el-button-border-color: var(--color-border);
+  --el-button-hover-bg-color: var(--color-surface-hover);
+  --el-button-hover-border-color: var(--color-border-hover);
+  --el-button-active-bg-color: var(--color-surface);
+  --el-button-text-color: var(--color-text-primary);
+  --el-button-hover-text-color: var(--color-text-primary);
+
+  /* Popover */
+  --el-popup-bg-color: var(--color-bg-tertiary);
+  --el-popover-bg-color: var(--color-bg-tertiary);
+  --el-popover-border-color: var(--color-border);
+
+  /* Message / Notification */
+  --el-message-bg-color: var(--color-bg-tertiary);
+  --el-message-border-color: var(--color-border);
+  --el-message-text-color: var(--color-text-primary);
+  --el-notification-bg-color: var(--color-bg-tertiary);
+  --el-notification-border-color: var(--color-border);
+  --el-notification-text-color: var(--color-text-primary);
+
+  /* Alert */
+  --el-alert-bg-color: var(--color-surface);
+
+  /* Pagination */
+  --el-pagination-button-bg-color: var(--color-surface);
+  --el-pagination-hover-bg-color: var(--color-surface-hover);
+  --el-pagination-button-disabled-bg-color: transparent;
+}

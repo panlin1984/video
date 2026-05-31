@@ -1,0 +1,473 @@
+/* ===========================================
+   VideoHub Global Styles
+   =========================================== */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=Outfit:wght@300;400;500;600;700;800&display=swap');
+@import './variables.css';
+@import './themes/light-clean.css';
+@import './themes/cyberpunk.css';
+@import './themes/nature-earth.css';
+@import './themes/midnight-ocean.css';
+
+/* ===== Reset & Base ===== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+html, body, #app {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-primary);
+  overflow-x: hidden;
+  transition: background-color var(--transition-base), color var(--transition-base);
+}
+
+/* ===== Theme Transition ===== */
+*, *::before, *::after {
+  transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* ===== Scrollbar ===== */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* ===== Selection ===== */
+::selection {
+  background: var(--color-accent-soft);
+  color: var(--color-text-primary);
+}
+
+/* ===== Focus ===== */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* ===== Links ===== */
+a {
+  color: var(--color-text-link);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+a:hover {
+  color: var(--color-text-link-hover);
+}
+
+/* ===== Animations ===== */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes breathe {
+  0%, 100% { transform: scale(1); opacity: 0.6; }
+  50% { transform: scale(1.05); opacity: 1; }
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+/* ===== Utility Classes ===== */
+.fade-in {
+  animation: fadeIn var(--transition-base) forwards;
+}
+.fade-in-up {
+  animation: fadeInUp var(--transition-base) forwards;
+}
+.fade-in-scale {
+  animation: fadeInScale var(--transition-base) forwards;
+}
+
+/* Staggered children animation */
+.stagger-children > * {
+  opacity: 0;
+  animation: fadeInUp 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+.stagger-children > *:nth-child(1) { animation-delay: 0.02s; }
+.stagger-children > *:nth-child(2) { animation-delay: 0.06s; }
+.stagger-children > *:nth-child(3) { animation-delay: 0.10s; }
+.stagger-children > *:nth-child(4) { animation-delay: 0.14s; }
+.stagger-children > *:nth-child(5) { animation-delay: 0.18s; }
+.stagger-children > *:nth-child(6) { animation-delay: 0.22s; }
+.stagger-children > *:nth-child(7) { animation-delay: 0.26s; }
+.stagger-children > *:nth-child(8) { animation-delay: 0.30s; }
+
+/* Glass card */
+.glass-card {
+  background: var(--color-bg-elevated);
+  backdrop-filter: blur(20px) saturate(1.4);
+  -webkit-backdrop-filter: blur(20px) saturate(1.4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+/* Skeleton shimmer */
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--color-surface) 25%,
+    var(--color-surface-hover) 50%,
+    var(--color-surface) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: var(--radius-sm);
+}
+
+/* Truncation */
+.text-truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.text-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ===== Element Plus Specific Overrides ===== */
+/* Card */
+.el-card {
+  --el-card-border-radius: var(--radius-md);
+  transition: box-shadow var(--transition-base), transform var(--transition-base);
+}
+.el-card:hover {
+  box-shadow: var(--shadow-md);
+}
+.el-card.shadow-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.el-card.is-always-shadow,
+.el-card.is-hover-shadow:focus,
+.el-card.is-hover-shadow:hover {
+  box-shadow: var(--shadow-sm);
+}
+
+/* Button primary */
+.el-button--primary {
+  --el-button-bg-color: var(--color-accent);
+  --el-button-border-color: var(--color-accent);
+  --el-button-hover-bg-color: var(--color-accent-hover);
+  --el-button-hover-border-color: var(--color-accent-hover);
+  --el-button-active-bg-color: var(--color-accent-active);
+  --el-button-active-border-color: var(--color-accent-active);
+  transition: all var(--transition-fast);
+}
+
+.el-button--primary:hover {
+  box-shadow: var(--shadow-glow-sm);
+}
+
+/* Table */
+.el-table th.el-table__cell {
+  font-weight: 600;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--color-text-tertiary) !important;
+}
+
+.el-table td.el-table__cell {
+  border-bottom-color: var(--color-border) !important;
+}
+
+/* Dialog */
+.el-overlay-dialog {
+  backdrop-filter: blur(4px);
+  background: rgba(0, 0, 0, 0.6);
+}
+
+/* Menu */
+.el-menu {
+  border-right: none !important;
+}
+
+.el-menu-item,
+.el-sub-menu__title {
+  transition: all var(--transition-fast);
+}
+
+.el-menu-item:hover,
+.el-sub-menu__title:hover {
+  background: var(--color-surface) !important;
+}
+
+.el-menu-item.is-active {
+  background: var(--color-accent-soft) !important;
+  color: var(--color-accent) !important;
+  font-weight: 600;
+}
+
+/* Progress */
+.el-progress-bar__outer {
+  background: var(--color-surface) !important;
+}
+
+/* Tag */
+.el-tag {
+  --el-tag-border-color: transparent;
+}
+
+.el-tag.el-tag--plain {
+  background: var(--color-surface);
+  border-color: var(--color-border);
+}
+
+/* Input/Select focus */
+.el-input__wrapper,
+.el-select .el-select__wrapper {
+  background-color: var(--color-surface) !important;
+  box-shadow: 0 0 0 1px var(--color-border) inset !important;
+  transition: box-shadow var(--transition-fast);
+}
+
+.el-input__wrapper:hover,
+.el-select .el-select__wrapper:hover {
+  box-shadow: 0 0 0 1px var(--color-border-hover) inset !important;
+}
+
+.el-input__wrapper.is-focus,
+.el-select .el-select__wrapper.is-focus {
+  background-color: var(--color-surface-hover) !important;
+  box-shadow: 0 0 0 1px var(--color-accent) inset !important;
+}
+
+/* Input inner background fix for dark mode */
+.el-input__inner {
+  background: transparent !important;
+  color: var(--color-text-primary) !important;
+}
+
+/* Textarea fix */
+.el-textarea__inner {
+  background-color: var(--color-surface) !important;
+  color: var(--color-text-primary) !important;
+  border-color: var(--color-border) !important;
+}
+
+.el-textarea__inner:focus {
+  background-color: var(--color-surface-hover) !important;
+  border-color: var(--color-accent) !important;
+}
+
+/* Select dropdown items */
+.el-select-dropdown__item {
+  color: var(--color-text-secondary);
+}
+
+.el-select-dropdown__item.is-hovering {
+  background-color: var(--color-surface-hover) !important;
+}
+
+.el-select-dropdown__item.is-selected {
+  color: var(--color-accent) !important;
+  background-color: var(--color-accent-soft) !important;
+}
+
+/* Dropdown */
+.el-dropdown-menu__item {
+  font-size: 13px;
+  transition: background var(--transition-fast);
+}
+.el-dropdown-menu__item:hover {
+  background: var(--color-surface-hover);
+}
+
+/* Skeleton */
+.el-skeleton__item {
+  background: var(--color-surface) !important;
+}
+
+/* Override internal Element Plus skeleton gradients */
+.el-skeleton__p,
+.el-skeleton__text,
+.el-skeleton__h1,
+.el-skeleton__h3,
+.el-skeleton__h5,
+.el-skeleton__image,
+.el-skeleton__circle,
+.el-skeleton__rect,
+.el-skeleton__button {
+  --el-skeleton-color: var(--color-surface);
+  --el-skeleton-to-color: var(--color-surface-hover);
+}
+
+.el-skeleton.is-animated .el-skeleton__item {
+  background: linear-gradient(
+    90deg,
+    var(--color-surface) 25%,
+    var(--color-surface-hover) 37%,
+    var(--color-surface) 63%
+  ) !important;
+  background-size: 400% 100% !important;
+}
+
+/* Message */
+.el-message {
+  border: 1px solid var(--color-border);
+  min-width: 320px;
+}
+
+/* Alert */
+.el-alert {
+  border: 1px solid var(--color-border);
+}
+
+/* Collapse */
+.el-collapse-item__header {
+  color: var(--color-text-primary);
+}
+
+/* Description */
+.el-descriptions__title {
+  color: var(--color-text-primary);
+}
+.el-descriptions__label {
+  color: var(--color-text-secondary) !important;
+}
+.el-descriptions__body {
+  background: transparent !important;
+}
+.el-descriptions__body .el-descriptions__table {
+  --el-descriptions-table-bg-color: transparent;
+}
+.el-descriptions__cell {
+  border-color: var(--color-border) !important;
+}
+
+/* ===== Element Plus: Radio ===== */
+.el-radio {
+  --el-radio-bg-color: var(--color-surface);
+  --el-radio-input-bg-color: var(--color-surface);
+  --el-radio-text-color: var(--color-text-primary);
+}
+
+.el-radio__label {
+  color: var(--color-text-primary) !important;
+}
+
+.el-radio__inner {
+  background-color: var(--color-surface) !important;
+  border-color: var(--color-border-hover) !important;
+}
+
+.el-radio__input.is-checked .el-radio__inner {
+  background-color: var(--color-accent) !important;
+  border-color: var(--color-accent) !important;
+}
+
+.el-radio__input.is-checked + .el-radio__label {
+  color: var(--color-text-primary) !important;
+}
+
+/* ===== Element Plus: Upload (dark mode fix) ===== */
+.el-upload-dragger {
+  background-color: var(--color-surface) !important;
+  border-color: var(--color-border) !important;
+}
+
+.el-upload-dragger:hover {
+  border-color: var(--color-accent) !important;
+}

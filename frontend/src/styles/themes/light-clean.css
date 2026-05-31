@@ -1,0 +1,121 @@
+/* ===========================================
+   Theme: 清新白昼 (Light Clean)
+   Crisp clean white + vibrant royal blue #2563eb
+   Higher saturation for better button and UI visibility
+   =========================================== */
+[data-theme="light-clean"] {
+  --color-bg-primary: #f5f7fb;
+  --color-bg-secondary: #ffffff;
+  --color-bg-tertiary: #edf0f8;
+  --color-bg-elevated: rgba(255, 255, 255, 0.96);
+  --color-bg-glass: rgba(255, 255, 255, 0.7);
+  --color-bg-glass-hover: rgba(255, 255, 255, 0.92);
+  --color-bg-card: #ffffff;
+
+  --color-text-primary: #111827;
+  --color-text-secondary: #4b5563;
+  --color-text-tertiary: #9ca3af;
+  --color-text-inverse: #ffffff;
+  --color-text-link: #2563eb;
+  --color-text-link-hover: #1d4ed8;
+
+  --color-accent: #2563eb;
+  --color-accent-hover: #1d4ed8;
+  --color-accent-active: #1e40af;
+  --color-accent-soft: rgba(37, 99, 235, 0.08);
+  --color-accent-glow: rgba(37, 99, 235, 0.2);
+
+  --color-success: #059669;
+  --color-success-soft: rgba(5, 150, 105, 0.08);
+  --color-warning: #d97706;
+  --color-warning-soft: rgba(217, 119, 6, 0.08);
+  --color-danger: #dc2626;
+  --color-danger-soft: rgba(220, 38, 38, 0.08);
+  --color-info: #2563eb;
+  --color-info-soft: rgba(37, 99, 235, 0.08);
+
+  --color-surface: rgba(0, 0, 0, 0.03);
+  --color-surface-hover: rgba(0, 0, 0, 0.06);
+  --color-border: rgba(0, 0, 0, 0.08);
+  --color-border-hover: rgba(0, 0, 0, 0.16);
+  --color-border-active: rgba(37, 99, 235, 0.45);
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.1);
+  --shadow-xl: 0 16px 48px rgba(0, 0, 0, 0.12);
+  --shadow-glow: 0 0 24px rgba(37, 99, 235, 0.15);
+  --shadow-glow-sm: 0 0 12px rgba(37, 99, 235, 0.1);
+
+  /* Element Plus — vibrant blue light mode */
+  --el-color-primary: #2563eb;
+  --el-color-primary-light-3: #3b82f6;
+  --el-color-primary-light-5: rgba(37, 99, 235, 0.35);
+  --el-color-primary-light-7: rgba(37, 99, 235, 0.22);
+  --el-color-primary-light-8: rgba(37, 99, 235, 0.15);
+  --el-color-primary-light-9: rgba(37, 99, 235, 0.08);
+  --el-color-primary-dark-2: #1e40af;
+
+  --el-color-success: var(--color-success);
+  --el-color-warning: var(--color-warning);
+  --el-color-danger: var(--color-danger);
+  --el-color-error: var(--color-danger);
+  --el-color-info: var(--color-info);
+
+  --el-bg-color: var(--color-bg-primary);
+  --el-bg-color-overlay: #ffffff;
+  --el-bg-color-page: var(--color-bg-secondary);
+  --el-text-color-primary: var(--color-text-primary);
+  --el-text-color-regular: var(--color-text-secondary);
+  --el-text-color-secondary: var(--color-text-tertiary);
+  --el-text-color-placeholder: var(--color-text-tertiary);
+  --el-text-color-disabled: rgba(0, 0, 0, 0.15);
+  --el-color-white: #ffffff;
+  --el-color-black: #111827;
+
+  --el-border-color: var(--color-border);
+  --el-border-color-light: var(--color-border);
+  --el-border-color-lighter: rgba(0, 0, 0, 0.03);
+  --el-border-color-extra-light: rgba(0, 0, 0, 0.015);
+  --el-fill-color: var(--color-surface);
+  --el-fill-color-light: var(--color-surface-hover);
+  --el-fill-color-lighter: rgba(0, 0, 0, 0.01);
+  --el-fill-color-blank: #ffffff;
+  --el-fill-color-dark: rgba(0, 0, 0, 0.06);
+
+  --el-card-bg-color: var(--color-bg-card);
+  --el-dialog-bg-color: #ffffff;
+  --el-dialog-border-color: var(--color-border);
+  --el-popup-bg-color: #ffffff;
+  --el-popover-bg-color: #ffffff;
+  --el-message-bg-color: #ffffff;
+  --el-notification-bg-color: #ffffff;
+
+  --el-table-header-bg-color: rgba(0, 0, 0, 0.015);
+  --el-table-row-hover-bg-color: rgba(37, 99, 235, 0.04);
+  --el-table-border-color: var(--color-border);
+
+  --el-input-bg-color: #ffffff;
+  --el-input-text-color: var(--color-text-primary);
+  --el-input-placeholder-color: var(--color-text-tertiary);
+
+  --el-select-bg-color: #ffffff;
+  --el-select-dropdown-bg-color: #ffffff;
+  --el-select-option-hover-bg: var(--color-surface);
+  --el-select-option-selected-bg: var(--color-accent-soft);
+
+  --el-button-bg-color: var(--color-surface);
+  --el-button-border-color: var(--color-border);
+  --el-button-hover-bg-color: var(--color-surface-hover);
+  --el-button-text-color: var(--color-text-primary);
+
+  --el-menu-hover-bg-color: var(--color-surface);
+  --el-menu-active-color: #2563eb;
+
+  --el-pagination-button-bg-color: #ffffff;
+  --el-pagination-hover-bg-color: var(--color-surface-hover);
+  --el-pagination-button-disabled-bg-color: transparent;
+
+  --el-divider-border-color: var(--color-border);
+}

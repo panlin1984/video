@@ -1,0 +1,12 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <!-- Fix NuGet restore: PROGRAMDATA may be null in sandbox -->
+    <RestoreRootConfigDirectory Condition="'$(PROGRAMDATA)' == ''">C:\ProgramData</RestoreRootConfigDirectory>
+    <RestorePackagesPath Condition="'$(NUGET_PACKAGES)' == ''">C:\Users\ASUS\.nuget\packages</RestorePackagesPath>
+  </PropertyGroup>
+
+</Project>

@@ -1,0 +1,128 @@
+/* ===========================================
+   Theme: 大地自然 (Nature Earth)
+   Warm terracotta + cream — completely distinct from blue Light Clean
+   Accent: burnt orange #c4703f
+   =========================================== */
+[data-theme="nature-earth"] {
+  --color-bg-primary: #f9f5ee;
+  --color-bg-secondary: #f2ece0;
+  --color-bg-tertiary: #ebe2d0;
+  --color-bg-elevated: rgba(242, 236, 224, 0.92);
+  --color-bg-glass: rgba(255, 255, 255, 0.5);
+  --color-bg-glass-hover: rgba(255, 255, 255, 0.7);
+  --color-bg-card: #fefaf4;
+
+  --color-text-primary: #2a1f12;
+  --color-text-secondary: #6b5040;
+  --color-text-tertiary: #9a8070;
+  --color-text-inverse: #f9f5ee;
+  --color-text-link: #c4703f;
+  --color-text-link-hover: #d88a5a;
+
+  --color-accent: #c4703f;
+  --color-accent-hover: #d88a5a;
+  --color-accent-active: #a05830;
+  --color-accent-soft: rgba(196, 112, 63, 0.1);
+  --color-accent-glow: rgba(196, 112, 63, 0.22);
+
+  --color-success: #5a8c4a;
+  --color-success-soft: rgba(90, 140, 74, 0.1);
+  --color-warning: #c4953a;
+  --color-warning-soft: rgba(196, 149, 58, 0.1);
+  --color-danger: #c44a40;
+  --color-danger-soft: rgba(196, 74, 64, 0.1);
+  --color-info: #c4703f;
+  --color-info-soft: rgba(196, 112, 63, 0.1);
+
+  --color-surface: rgba(42, 31, 18, 0.04);
+  --color-surface-hover: rgba(42, 31, 18, 0.08);
+  --color-border: rgba(42, 31, 18, 0.1);
+  --color-border-hover: rgba(42, 31, 18, 0.2);
+  --color-border-active: rgba(196, 112, 63, 0.45);
+
+  --shadow-xs: 0 1px 2px rgba(42, 31, 18, 0.05);
+  --shadow-sm: 0 1px 4px rgba(42, 31, 18, 0.07);
+  --shadow-md: 0 4px 16px rgba(42, 31, 18, 0.09);
+  --shadow-lg: 0 8px 32px rgba(42, 31, 18, 0.11);
+  --shadow-xl: 0 16px 48px rgba(42, 31, 18, 0.13);
+  --shadow-glow: 0 0 24px rgba(196, 112, 63, 0.15);
+  --shadow-glow-sm: 0 0 12px rgba(196, 112, 63, 0.1);
+
+  /* Element Plus — warm terracotta light */
+  --el-color-primary: #c4703f;
+  --el-color-primary-light-3: #d88a5a;
+  --el-color-primary-light-5: rgba(196, 112, 63, 0.35);
+  --el-color-primary-light-7: rgba(196, 112, 63, 0.22);
+  --el-color-primary-light-8: rgba(196, 112, 63, 0.15);
+  --el-color-primary-light-9: rgba(196, 112, 63, 0.08);
+  --el-color-primary-dark-2: #a05830;
+
+  --el-color-success: var(--color-success);
+  --el-color-warning: var(--color-warning);
+  --el-color-danger: var(--color-danger);
+  --el-color-error: var(--color-danger);
+  --el-color-info: var(--color-info);
+
+  --el-bg-color: var(--color-bg-primary);
+  --el-bg-color-overlay: var(--color-bg-card);
+  --el-bg-color-page: var(--color-bg-secondary);
+  --el-text-color-primary: var(--color-text-primary);
+  --el-text-color-regular: var(--color-text-secondary);
+  --el-text-color-secondary: var(--color-text-tertiary);
+  --el-text-color-placeholder: var(--color-text-tertiary);
+  --el-text-color-disabled: rgba(42, 31, 18, 0.2);
+  --el-color-white: var(--color-bg-card);
+  --el-color-black: #2a1f12;
+
+  --el-border-color: var(--color-border);
+  --el-border-color-light: var(--color-border);
+  --el-border-color-lighter: rgba(42, 31, 18, 0.04);
+  --el-border-color-extra-light: rgba(42, 31, 18, 0.02);
+  --el-fill-color: var(--color-surface);
+  --el-fill-color-light: var(--color-surface-hover);
+  --el-fill-color-lighter: rgba(42, 31, 18, 0.015);
+  --el-fill-color-blank: var(--color-bg-card);
+  --el-fill-color-dark: rgba(42, 31, 18, 0.07);
+
+  --el-card-bg-color: var(--color-bg-card);
+  --el-dialog-bg-color: var(--color-bg-card);
+  --el-popup-bg-color: var(--color-bg-card);
+  --el-popover-bg-color: var(--color-bg-card);
+  --el-message-bg-color: var(--color-bg-card);
+  --el-notification-bg-color: var(--color-bg-card);
+
+  --el-table-header-bg-color: rgba(42, 31, 18, 0.02);
+  --el-table-row-hover-bg-color: rgba(196, 112, 63, 0.05);
+  --el-table-border-color: var(--color-border);
+  --el-table-text-color: var(--color-text-primary);
+  --el-table-header-text-color: var(--color-text-secondary);
+
+  --el-input-bg-color: var(--color-bg-card);
+  --el-input-border-color: var(--color-border);
+  --el-input-hover-border-color: var(--color-border-hover);
+  --el-input-focus-border-color: var(--color-accent);
+  --el-input-text-color: var(--color-text-primary);
+  --el-input-placeholder-color: var(--color-text-tertiary);
+
+  --el-select-bg-color: var(--color-bg-card);
+  --el-select-dropdown-bg-color: var(--color-bg-card);
+  --el-select-option-hover-bg: var(--color-surface);
+  --el-select-option-selected-bg: var(--color-accent-soft);
+
+  --el-menu-hover-bg-color: var(--color-surface);
+  --el-menu-active-color: #c4703f;
+  --el-menu-text-color: var(--color-text-secondary);
+  --el-menu-hover-text-color: var(--color-text-primary);
+
+  --el-button-bg-color: var(--color-surface);
+  --el-button-border-color: var(--color-border);
+  --el-button-hover-bg-color: var(--color-surface-hover);
+  --el-button-hover-border-color: var(--color-border-hover);
+  --el-button-text-color: var(--color-text-primary);
+
+  --el-divider-border-color: var(--color-border);
+
+  --el-pagination-button-bg-color: var(--color-bg-card);
+  --el-pagination-hover-bg-color: var(--color-surface-hover);
+  --el-pagination-button-disabled-bg-color: transparent;
+}

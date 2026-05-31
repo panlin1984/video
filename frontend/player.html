@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VideoHub 播放器</title>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.6.16/dist/hls.min.js"></script>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  background: #000;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  color: #e0e0e0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+/* Login panel */
+.login-panel {
+  width: 380px;
+  background: rgba(20,20,35,0.95);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 12px;
+  padding: 32px;
+  text-align: center;
+  backdrop-filter: blur(20px);
+}
+.login-panel h1 {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: #f0f0f5;
+}
+.login-panel p {
+  font-size: 13px;
+  color: #888;
+  margin-bottom: 24px;
+}
+.login-panel input {
+  width: 100%;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 6px;
+  background: rgba(255,255,255,0.05);
+  color: #f0f0f5;
+  font-size: 14px;
+  outline: none;
+  transition: border 0.2s;
+}
+.login-panel input:focus { border-color: #6366f1; }
+.login-panel button {
+  width: 100%;
+  padding: 10px;
+  margin-top: 4px;
+  border: none;
+  border-radius: 6px;
+  background: #6366f1;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.login-panel button:hover { background: #818cf8; }
+.login-panel button:disabled { opacity: 0.5; cursor: default; }
+.error-msg { color: #ef4444; font-size: 12px; margin-top: 8px; }
+/* Video player */
+#playerContainer {
+  display: none;
+  width: 100%;
+  max-width: 960px;
+  position: relative;
+}
+#playerContainer video {
+  width: 100%;
+  height: auto;
+  background: #000;
+}
+.video-info {
+  padding: 16px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+}
+.video-title { font-weight: 600; color: #f0f0f5; }
+.video-meta { color: #888; font-size: 12px; }
+.app-header {
+  padding: 12px 20px;
+  background: rgba(15,15,25,0.6);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  width: 100%;
+  max-width: 960px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.app-logo { font-weight: 700; font-size: 18px; color: #6366f1; }
+.spin { animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.loading-state {
+  text-align: center;
+  padding: 60px;
+  color: #888;
+}
+</style>
+</head>
+<body>
+
+<!-- Header (shown after login) -->
+<div class="app-header" id="appHeader" style="display:none">
+  <span class="app-logo">VideoHub</span>
+  <span style="flex:1"></span>
+  <span style="font-size:12px;color:#888" id="headerUser"></span>
+</div>
+
+<!-- Login Panel -->
+<div class="login-panel" id="loginPanel">
+  <h1>VideoHub 播放器</h1>
+  <p>请输入您的账号登录后观看</p>
+  <form id="loginForm" onsubmit="return handleLogin(event)">
+    <input type="text" id="username" placeholder="用户名或邮箱" required autocomplete="username">
+    <input type="password" id="password" placeholder="密码" required autocomplete="current-password">
+    <button type="submit" id="loginBtn">登录</button>
+  </form>
+  <div class="error-msg" id="loginError"></div>
+</div>
+
+<!-- Player Container -->
+<div id="playerContainer">
+  <div class="loading-state" id="loadingMsg">
+    <div style="margin-bottom:12px">⏳</div>
+    正在加载视频信息...
+  </div>
+  <video id="videoPlayer" style="display:none" controls></video>
+  <div class="video-info" id="videoInfo" style="display:none">
+    <span class="video-title" id="videoTitle"></span>
+    <span class="video-meta" id="videoMeta"></span>
+  </div>
+</div>
+
+<script>
+const API_BASE = 'http://localhost:5280';
+const VIDEO_ID = '0b71936a-cd7f-4072-b5fc-fa27f61f1ed5';
+
+let accessToken = null;
+let hls = null;
+
+async function handleLogin(e) {
+  e.preventDefault();
+  const btn = document.getElementById('loginBtn');
+  const errEl = document.getElementById('loginError');
+  btn.disabled = true;
+  btn.textContent = '登录中...';
+  errEl.textContent = '';
+
+  const username = document.getElementById('username').value;
+  const password = document.getElementById('password').value;
+
+  try {
+    const res = await fetch(`${API_BASE}/api/auth/login`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ UsernameOrEmail: username, Password })
+    });
+
+    if (!res.ok) {
+      const data = await res.json();
+      throw new Error(data.message || '登录失败');
+    }
+
+    const data = await res.json();
+    accessToken = data.AccessToken;
+
+    // Hide login, show player
+    document.getElementById('loginPanel').style.display = 'none';
+    document.getElementById('appHeader').style.display = 'flex';
+    document.getElementById('playerContainer').style.display = 'block';
+    document.getElementById('headerUser').textContent = data.User.Username;
+
+    await loadVideo();
+  } catch (err) {
+    errEl.textContent = err.message;
+    btn.disabled = false;
+    btn.textContent = '登录';
+  }
+}
+
+async function loadVideo() {
+  const loadingEl = document.getElementById('loadingMsg');
+  loadingEl.style.display = 'block';
+
+  try {
+    // Get video detail
+    const res = await fetch(`${API_BASE}/api/videos/${VIDEO_ID}`, {
+      headers: { 'Authorization': `Bearer ${accessToken}` }
+    });
+
+    if (!res.ok) {
+      const err = await res.json();
+      throw new Error(err.message || '获取视频信息失败');
+    }
+
+    const video = await res.json();
+    document.getElementById('videoTitle').textContent = video.Title;
+    document.getElementById('videoMeta').textContent =
+      `${video.Status} · ${formatViews(video.ViewCount)} 次观看`;
+
+    if (video.PlayUrls && video.PlayUrls.Master) {
+      document.getElementById('videoInfo').style.display = 'flex';
+      initPlayer(video.PlayUrls.Master);
+    } else {
+      loadingEl.innerHTML = `<div style="font-size:20px;margin-bottom:8px">${statusIcon(video.Status)}</div>
+        <div>${statusText(video.Status)}</div>
+        <div style="font-size:12px;margin-top:4px;color:#666">${statusSub(video.Status)}</div>`;
+    }
+  } catch (err) {
+    loadingEl.innerHTML =
+      `<div style="color:#ef4444">${err.message}</div>
+       <div style="font-size:12px;margin-top:8px;color:#666">
+         请确认后端服务已启动且 Video ID 有效
+       </div>`;
+  }
+}
+
+function initPlayer(masterUrl) {
+  const video = document.getElementById('videoPlayer');
+  const loadingEl = document.getElementById('loadingMsg');
+  loadingEl.style.display = 'none';
+  video.style.display = 'block';
+
+  if (Hls.isSupported()) {
+    hls = new Hls({
+      enableWorker: false,
+      lowLatencyMode: false,
+      xhrSetup: (xhr) => {
+        xhr.setRequestHeader('Authorization', `Bearer ${accessToken}`);
+      }
+    });
+    hls.loadSource(masterUrl);
+    hls.attachMedia(video);
+    hls.on(Hls.Events.MANIFEST_PARSED, () => {
+      // Ready to play
+    });
+    hls.on(Hls.Events.ERROR, (evt, data) => {
+      console.error('HLS error:', data);
+      if (data.fatal) {
+        loadingEl.style.display = 'block';
+        loadingEl.innerHTML =
+          `<div style="color:#ef4444">HLS 播放错误</div>
+           <div style="font-size:12px;margin-top:4px;color:#666">${data.type}: ${data.details}</div>`;
+      }
+    });
+  } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
+    // Safari native HLS
+    const sep = masterUrl.includes('?') ? '&' : '?';
+    video.src = `${masterUrl}${sep}token=${encodeURIComponent(accessToken)}`;
+  }
+}
+
+function formatViews(n) {
+  if (!n) return '0';
+  if (n >= 10000) return (n / 10000).toFixed(1) + '万';
+  return n.toString();
+}
+
+function statusText(s) {
+  const m = { Pending: '等待转码', Transcoding: '正在转码', Ready: '就绪', Failed: '转码失败' };
+  return m[s] || s;
+}
+function statusSub(s) {
+  const m = { Pending: '视频已上传，等待转码队列处理', Transcoding: '正在转码中，请稍候',
+               Failed: '请联系管理员', Ready: '' };
+  return m[s] || '';
+}
+function statusIcon(s) {
+  const m = { Pending: '⏳', Transcoding: '🔄', Failed: '❌', Ready: '✅' };
+  return m[s] || '❓';
+}
+</script>
+</body>
+</html>

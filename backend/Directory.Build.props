@@ -1,0 +1,7 @@
+<Project>
+  <!-- Ensure NuGet restore works even when PROGRAMDATA is missing -->
+  <PropertyGroup>
+    <RestorePackagesPath>C:\Users\ASUS\.nuget\packages</RestorePackagesPath>
+    <RestoreConfigFile>C:\Users\ASUS\AppData\Roaming\NuGet\NuGet.Config</RestoreConfigFile>
+  </PropertyGroup>
+</Project>

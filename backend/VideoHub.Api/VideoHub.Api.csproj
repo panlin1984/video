@@ -1,0 +1,75 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <InvariantGlobalization>false</InvariantGlobalization>
+  </PropertyGroup>
+
+  <!-- Direct DLL references to bypass NuGet restore (sandbox: PROGRAMDATA env var is null) -->
+  <ItemGroup>
+    <!-- JWT Bearer Authentication -->
+    <Reference Include="Microsoft.AspNetCore.Authentication.JwtBearer">
+      <HintPath>$(USERPROFILE)\.nuget\packages\microsoft.aspnetcore.authentication.jwtbearer\8.0.0\lib\net8.0\Microsoft.AspNetCore.Authentication.JwtBearer.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <!-- IdentityModel (needed by JwtBearer) -->
+    <Reference Include="System.IdentityModel.Tokens.Jwt">
+      <HintPath>$(USERPROFILE)\.nuget\packages\system.identitymodel.tokens.jwt\7.7.1\lib\net8.0\System.IdentityModel.Tokens.Jwt.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="Microsoft.IdentityModel.Tokens">
+      <HintPath>$(USERPROFILE)\.nuget\packages\microsoft.identitymodel.tokens\7.7.1\lib\net8.0\Microsoft.IdentityModel.Tokens.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="Microsoft.IdentityModel.JsonWebTokens">
+      <HintPath>$(USERPROFILE)\.nuget\packages\microsoft.identitymodel.jsonwebtokens\7.7.1\lib\net8.0\Microsoft.IdentityModel.JsonWebTokens.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="Microsoft.IdentityModel.Logging">
+      <HintPath>$(USERPROFILE)\.nuget\packages\microsoft.identitymodel.logging\7.7.1\lib\net8.0\Microsoft.IdentityModel.Logging.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="Microsoft.IdentityModel.Abstractions">
+      <HintPath>$(USERPROFILE)\.nuget\packages\microsoft.identitymodel.abstractions\7.7.1\lib\net8.0\Microsoft.IdentityModel.Abstractions.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <!-- EF Core (needed for Program.cs migration + controller DI) -->
+    <Reference Include="Microsoft.EntityFrameworkCore">
+      <HintPath>$(USERPROFILE)\.nuget\packages\microsoft.entityframeworkcore\8.0.22\lib\net8.0\Microsoft.EntityFrameworkCore.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="Microsoft.EntityFrameworkCore.Relational">
+      <HintPath>$(USERPROFILE)\.nuget\packages\microsoft.entityframeworkcore.relational\8.0.22\lib\net8.0\Microsoft.EntityFrameworkCore.Relational.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="Microsoft.EntityFrameworkCore.SqlServer">
+      <HintPath>$(USERPROFILE)\.nuget\packages\microsoft.entityframeworkcore.sqlserver\8.0.22\lib\net8.0\Microsoft.EntityFrameworkCore.SqlServer.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="Microsoft.EntityFrameworkCore.Abstractions">
+      <HintPath>$(USERPROFILE)\.nuget\packages\microsoft.entityframeworkcore.abstractions\8.0.22\lib\net8.0\Microsoft.EntityFrameworkCore.Abstractions.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <!-- SQL Client (runtime dependency of EF Core SQL Server) - use runtimes/win version -->
+    <Reference Include="Microsoft.Data.SqlClient">
+      <HintPath>$(USERPROFILE)\.nuget\packages\microsoft.data.sqlclient\5.2.0\runtimes\win\lib\net8.0\Microsoft.Data.SqlClient.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+  </ItemGroup>
+
+  <!-- Copy native SNI DLL to output (needed by Microsoft.Data.SqlClient on Windows) -->
+  <ItemGroup>
+    <Content Include="$(USERPROFILE)\.nuget\packages\microsoft.data.sqlclient.sni.runtime\5.2.0\runtimes\win-x64\native\Microsoft.Data.SqlClient.SNI.dll">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Visible>false</Visible>
+    </Content>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\VideoHub.Core\VideoHub.Core.csproj" />
+    <ProjectReference Include="..\VideoHub.Infrastructure\VideoHub.Infrastructure.csproj" />
+  </ItemGroup>
+
+</Project>

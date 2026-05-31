@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>培训视频播放</title>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.6.16/dist/hls.min.js"></script>
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  background: #0c0c14;
+  font-family: 'Segoe UI', -apple-system, sans-serif;
+  color: #e0e0e0;
+  min-height: 100vh;
+}
+
+/* ===== Layout ===== */
+.player-page {
+  display: flex; flex-direction: column; min-height: 100vh;
+}
+
+/* Header */
+.topbar {
+  display: flex; align-items: center; gap: 12px;
+  padding: 8px 24px; background: rgba(15,15,28,0.9);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  height: 48px;
+}
+.topbar-logo { font-weight: 700; font-size: 16px; color: #818cf8; letter-spacing: -0.3px; }
+
+/* Main area */
+.main-area {
+  flex: 1; display: flex; align-items: center; justify-content: center;
+  padding: 16px;
+}
+
+.player-wrap {
+  width: 100%; max-width: 1000px; background: #000;
+  border-radius: 10px; overflow: hidden;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.5);
+}
+#videoEl { width: 100%; display: block; aspect-ratio: 16/9; }
+
+/* Info bar */
+.info-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 12px 20px; max-width: 1000px; width: 100%;
+  margin: 0 auto;
+}
+.info-title { font-weight: 600; font-size: 15px; color: #f0f0f5; }
+.info-meta { font-size: 12px; color: #888; }
+
+/* Quality selector (custom, always visible) */
+.quality-bar {
+  display: flex; gap: 6px; padding: 8px 20px; max-width: 1000px;
+  width: 100%; margin: 0 auto; flex-wrap: wrap;
+}
+.quality-btn {
+  padding: 4px 14px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.1);
+  background: rgba(255,255,255,0.04); color: #999;
+  font-size: 12px; cursor: pointer; transition: all 0.15s;
+  font-family: inherit;
+}
+.quality-btn:hover { border-color: rgba(255,255,255,0.3); color: #ddd; }
+.quality-btn.active {
+  border-color: #6366f1; background: rgba(99,102,241,0.15); color: #a5b4fc;
+  font-weight: 600;
+}
+
+/* State overlay */
+.state-overlay {
+  position: absolute; inset: 0; display: flex;
+  align-items: center; justify-content: center;
+  background: #0a0a14; z-index: 10;
+}
+.state-box { text-align: center; padding: 40px; }
+.state-box h2 { font-size: 18px; color: #f0f0f5; margin-bottom: 8px; }
+.state-box p { font-size: 13px; color: #888; line-height: 1.6; }
+.state-box.error h2 { color: #ef4444; }
+.spin-icon { display: inline-block; animation: spin 1s linear infinite; margin-right: 6px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* URL input */
+.param-form {
+  display: flex; gap: 8px; justify-content: center; padding: 20px;
+}
+.param-form input {
+  padding: 8px 12px; border: 1px solid rgba(255,255,255,0.1); border-radius: 6px;
+  background: rgba(255,255,255,0.05); color: #f0f0f5;
+  font-size: 14px; width: 280px; outline: none;
+}
+.param-form input:focus { border-color: #6366f1; }
+.param-form button {
+  padding: 8px 20px; border: none; border-radius: 6px;
+  background: #6366f1; color: #fff; font-size: 14px; cursor: pointer;
+  font-family: inherit;
+}
+.param-form button:hover { background: #818cf8; }
+</style>
+</head>
+<body>
+
+<div class="player-page">
+  <div class="topbar">
+    <span class="topbar-logo">培训视频播放器</span>
+  </div>
+
+  <!-- URL input (only shown if no video param) -->
+  <div class="param-form" id="paramForm" style="display:none">
+    <input id="paramInput" type="text" placeholder="输入 VideoHub 视频 ID (GUID)" />
+    <button onclick="loadFromInput()">播放</button>
+  </div>
+
+  <div class="main-area">
+    <div class="player-wrap" style="position:relative">
+      <video id="videoEl" controls crossorigin="anonymous"></video>
+      <div class="state-overlay" id="stateOverlay">
+        <div class="state-box" id="stateBox">
+          <h2>正在加载…</h2>
+          <p id="stateMsg">获取视频信息</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="quality-bar" id="qualityBar" style="display:none"></div>
+  <div class="info-row" id="infoRow" style="display:none">
+    <span class="info-title" id="infoTitle"></span>
+    <span class="info-meta" id="infoMeta"></span>
+  </div>
+</div>
+
+<script>
+let hls = null;
+let currentLevel = -1;
+let PLAYER_APIKEY = null;
+
+// Intercept all XHR requests to HLS files — append apikey param automatically
+// This fixes the issue where hls.js resolves relative playlist URLs
+// without preserving the query string from the master manifest.
+(function() {
+  const origOpen = XMLHttpRequest.prototype.open;
+  XMLHttpRequest.prototype.open = function(method, url) {
+    if (PLAYER_APIKEY && typeof url === 'string' &&
+        (url.includes('/hls/') || url.includes('.m3u8') || url.includes('.ts')) &&
+        !url.includes('apikey=')) {
+      const sep = url.includes('?') ? '&' : '?';
+      url = url + sep + 'apikey=' + PLAYER_APIKEY;
+    }
+    return origOpen.apply(this, arguments);
+  };
+})();
+
+// Get video ID from URL ?video=xxx
+const params = new URLSearchParams(location.search);
+let videoId = params.get('video') || '';
+
+if (videoId) {
+  loadVideo(videoId);
+} else {
+  document.getElementById('paramForm').style.display = 'flex';
+  document.getElementById('stateBox').innerHTML = '<h2>未指定视频</h2><p>请在上方输入视频 ID 播放</p>';
+}
+
+function loadFromInput() {
+  const v = document.getElementById('paramInput').value.trim();
+  if (!v) return;
+  videoId = v;
+  location.search = `?video=${encodeURIComponent(v)}`;
+  document.getElementById('paramForm').style.display = 'none';
+  document.getElementById('stateBox').innerHTML = '<h2>正在加载…</h2><p>获取视频信息</p>';
+  document.getElementById('stateOverlay').style.display = 'flex';
+  loadVideo(v);
+}
+
+async function loadVideo(id) {
+  try {
+    const res = await fetch(`/api/video/${encodeURIComponent(id)}`);
+    if (!res.ok) {
+      const err = await res.json();
+      throw new Error(err.message || `HTTP ${res.status}`);
+    }
+    const video = await res.json();
+
+    document.getElementById('infoTitle').textContent = video.Title;
+    document.getElementById('infoMeta').textContent =
+      `${video.Status} · ${formatViews(video.ViewCount)} 次观看 · ${video.Uploader}`;
+    document.getElementById('infoRow').style.display = 'flex';
+
+    if (video.PlayUrl) {
+      // Extract apikey from PlayUrl for XHR interceptor
+      const m = video.PlayUrl.match(/[?&]apikey=([^&]+)/);
+      if (m) PLAYER_APIKEY = m[1];
+      document.getElementById('stateOverlay').style.display = 'none';
+      initPlayer(video.PlayUrl, video.Qualities || []);
+    } else {
+      showError(statusText(video.Status), video.Message || '视频暂不可播放');
+    }
+  } catch (err) {
+    showError('加载失败', err.message);
+  }
+}
+
+function initPlayer(url, qualities) {
+  // Build quality selector
+  if (qualities.length > 0) {
+    const bar = document.getElementById('qualityBar');
+    bar.innerHTML = '<button class="quality-btn active" onclick="setQuality(-1)">自动</button>' +
+      qualities.map(q => `<button class="quality-btn" onclick="setQuality('${q}')">${q}</button>`).join('');
+    bar.style.display = 'flex';
+  }
+
+  const video = document.getElementById('videoEl');
+
+  if (Hls.isSupported()) {
+    hls = new Hls({
+      enableWorker: false,
+      lowLatencyMode: false,
+      autoStartLoad: true
+    });
+
+    hls.loadSource(url);
+    hls.attachMedia(video);
+
+    hls.on(Hls.Events.MANIFEST_PARSED, () => {
+      video.play().catch(() => {});
+
+      // Map quality labels to levels
+      if (hls.levels && qualities.length > 0) {
+        hls.levels.forEach((level, idx) => {
+          const height = level.height;
+          const name = qualityName(height);
+          level.name = name;
+          // Mark quality buttons with level index
+          const btns = document.querySelectorAll('.quality-btn');
+          btns.forEach(btn => {
+            if (btn.textContent === name) btn.dataset.level = idx;
+          });
+        });
+      }
+    });
+
+    hls.on(Hls.Events.ERROR, (evt, data) => {
+      if (data.fatal) {
+        showError('播放失败', `${data.type}: ${data.details}`);
+        hls.destroy();
+      }
+    });
+  } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
+    video.src = url;
+    video.play().catch(() => {});
+  }
+
+  updateQualitiesActivity(-1);
+}
+
+function setQuality(nameOrIdx) {
+  if (!hls) return;
+
+  if (nameOrIdx === -1 || nameOrIdx === '-1') {
+    hls.currentLevel = -1; // auto
+    currentLevel = -1;
+  } else if (typeof nameOrIdx === 'string') {
+    // Find level by quality name
+    if (hls.levels) {
+      for (let i = 0; i < hls.levels.length; i++) {
+        if (qualityName(hls.levels[i].height) === nameOrIdx) {
+          hls.currentLevel = i;
+          currentLevel = i;
+          break;
+        }
+      }
+    }
+  }
+
+  updateQualitiesActivity(nameOrIdx);
+}
+
+function updateQualitiesActivity(active) {
+  document.querySelectorAll('.quality-btn').forEach(btn => {
+    const val = btn.textContent === '自动' ? -1 : btn.textContent;
+    btn.classList.toggle('active', val == active);
+  });
+}
+
+function qualityName(height) {
+  if (height >= 1080) return '1080p';
+  if (height >= 720) return '720p';
+  return '360p';
+}
+
+function showError(title, msg) {
+  const box = document.getElementById('stateBox');
+  box.className = 'state-box error';
+  box.innerHTML = `<h2>${title}</h2><p>${msg}</p>`;
+  document.getElementById('stateOverlay').style.display = 'flex';
+}
+
+function statusText(s) {
+  const m = { Pending: '等待转码', Transcoding: '正在转码', Ready: '就绪', Failed: '转码失败' };
+  return m[s] || s;
+}
+
+function formatViews(n) {
+  if (!n) return '0';
+  if (n >= 10000) return (n/10000).toFixed(1)+'万';
+  return n.toString();
+}
+</script>
+</body>
+</html>

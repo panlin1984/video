@@ -1,0 +1,12 @@
+{
+  "profiles": {
+    "IMS-Player": {
+      "commandName": "Project",
+      "launchBrowser": true,
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      },
+      "applicationUrl": "https://localhost:38166;http://localhost:38167"
+    }
+  }
+}

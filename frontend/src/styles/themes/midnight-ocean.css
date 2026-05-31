@@ -1,0 +1,103 @@
+/* ===========================================
+   Theme: 深海午夜 (Midnight Ocean)
+   Deep navy black + warm gold accent
+   Distinct from Dark Cinematic (indigo) and Cyberpunk (neon green)
+   =========================================== */
+[data-theme="midnight-ocean"] {
+  --color-bg-primary: #060b16;
+  --color-bg-secondary: #0a1022;
+  --color-bg-tertiary: #0f1935;
+  --color-bg-elevated: rgba(15, 25, 53, 0.88);
+  --color-bg-glass: rgba(212, 160, 80, 0.03);
+  --color-bg-glass-hover: rgba(212, 160, 80, 0.06);
+  --color-bg-card: rgba(10, 18, 40, 0.92);
+
+  --color-text-primary: #e8e0d0;
+  --color-text-secondary: #a89878;
+  --color-text-tertiary: #6a5d48;
+  --color-text-inverse: #060b16;
+  --color-text-link: #d4a050;
+  --color-text-link-hover: #e8c078;
+
+  --color-accent: #d4a050;
+  --color-accent-hover: #e8c078;
+  --color-accent-active: #b88030;
+  --color-accent-soft: rgba(212, 160, 80, 0.12);
+  --color-accent-glow: rgba(212, 160, 80, 0.3);
+
+  --color-success: #14b8a6;
+  --color-success-soft: rgba(20, 184, 166, 0.12);
+  --color-warning: #e8a020;
+  --color-warning-soft: rgba(232, 160, 32, 0.12);
+  --color-danger: #ef4444;
+  --color-danger-soft: rgba(239, 68, 68, 0.12);
+  --color-info: #a090cc;
+  --color-info-soft: rgba(160, 144, 204, 0.12);
+
+  --color-surface: rgba(212, 160, 80, 0.04);
+  --color-surface-hover: rgba(212, 160, 80, 0.08);
+  --color-border: rgba(212, 160, 80, 0.08);
+  --color-border-hover: rgba(212, 160, 80, 0.16);
+  --color-border-active: rgba(212, 160, 80, 0.4);
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.5);
+  --shadow-xl: 0 16px 48px rgba(0, 0, 0, 0.6);
+  --shadow-glow: 0 0 24px rgba(212, 160, 80, 0.25);
+  --shadow-glow-sm: 0 0 12px rgba(212, 160, 80, 0.12);
+
+  /* Element Plus */
+  --el-color-primary: #d4a050;
+  --el-color-primary-light-3: #e8c078;
+  --el-color-primary-light-5: rgba(212, 160, 80, 0.35);
+  --el-color-primary-light-7: rgba(212, 160, 80, 0.22);
+  --el-color-primary-light-8: rgba(212, 160, 80, 0.15);
+  --el-color-primary-light-9: rgba(212, 160, 80, 0.08);
+  --el-color-primary-dark-2: #b88030;
+
+  --el-color-success: var(--color-success);
+  --el-color-warning: var(--color-warning);
+  --el-color-danger: var(--color-danger);
+  --el-color-error: var(--color-danger);
+  --el-color-info: var(--color-info);
+
+  --el-bg-color: var(--color-bg-primary);
+  --el-bg-color-overlay: var(--color-bg-tertiary);
+  --el-bg-color-page: var(--color-bg-secondary);
+  --el-text-color-primary: var(--color-text-primary);
+  --el-text-color-regular: var(--color-text-secondary);
+  --el-text-color-secondary: var(--color-text-tertiary);
+  --el-text-color-placeholder: var(--color-text-tertiary);
+  --el-text-color-disabled: rgba(212, 160, 80, 0.15);
+  --el-color-white: var(--color-bg-tertiary);
+  --el-color-black: #e8e0d0;
+
+  --el-border-color: var(--color-border);
+  --el-border-color-light: var(--color-border);
+  --el-border-color-lighter: rgba(212, 160, 80, 0.03);
+  --el-border-color-extra-light: rgba(212, 160, 80, 0.015);
+  --el-fill-color: var(--color-surface);
+  --el-fill-color-light: var(--color-surface-hover);
+  --el-fill-color-lighter: rgba(212, 160, 80, 0.015);
+  --el-fill-color-blank: var(--color-bg-tertiary);
+  --el-fill-color-dark: rgba(212, 160, 80, 0.1);
+
+  --el-menu-hover-bg-color: rgba(212, 160, 80, 0.06);
+  --el-menu-active-color: #d4a050;
+  --el-table-header-bg-color: rgba(212, 160, 80, 0.015);
+  --el-table-row-hover-bg-color: rgba(212, 160, 80, 0.04);
+  --el-card-bg-color: var(--color-bg-card);
+  --el-dialog-bg-color: var(--color-bg-tertiary);
+  --el-popup-bg-color: var(--color-bg-tertiary);
+  --el-popover-bg-color: var(--color-bg-tertiary);
+  --el-message-bg-color: var(--color-bg-tertiary);
+  --el-notification-bg-color: var(--color-bg-tertiary);
+  --el-input-bg-color: var(--color-surface);
+  --el-select-bg-color: var(--color-surface);
+  --el-select-dropdown-bg-color: var(--color-bg-tertiary);
+  --el-pagination-button-bg-color: var(--color-surface);
+  --el-pagination-hover-bg-color: var(--color-surface-hover);
+  --el-pagination-button-disabled-bg-color: transparent;
+}

@@ -1,0 +1,91 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <!-- Fix NuGet restore: PROGRAMDATA may be null in sandbox -->
+    <RestoreRootConfigDirectory Condition="'$(PROGRAMDATA)' == ''">C:\ProgramData</RestoreRootConfigDirectory>
+    <RestorePackagesPath Condition="'$(NUGET_PACKAGES)' == ''">C:\Users\ASUS\.nuget\packages</RestorePackagesPath>
+  </PropertyGroup>
+
+  <!-- Direct DLL references to bypass NuGet restore (sandbox: PROGRAMDATA env var is null) -->
+  <ItemGroup>
+    <!-- Entity Framework Core -->
+    <Reference Include="Microsoft.EntityFrameworkCore">
+      <HintPath>$(USERPROFILE)\.nuget\packages\microsoft.entityframeworkcore\8.0.22\lib\net8.0\Microsoft.EntityFrameworkCore.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="Microsoft.EntityFrameworkCore.Relational">
+      <HintPath>$(USERPROFILE)\.nuget\packages\microsoft.entityframeworkcore.relational\8.0.22\lib\net8.0\Microsoft.EntityFrameworkCore.Relational.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="Microsoft.EntityFrameworkCore.SqlServer">
+      <HintPath>$(USERPROFILE)\.nuget\packages\microsoft.entityframeworkcore.sqlserver\8.0.22\lib\net8.0\Microsoft.EntityFrameworkCore.SqlServer.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="Microsoft.EntityFrameworkCore.Abstractions">
+      <HintPath>$(USERPROFILE)\.nuget\packages\microsoft.entityframeworkcore.abstractions\8.0.22\lib\net8.0\Microsoft.EntityFrameworkCore.Abstractions.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <!-- EF Core SQL Server (needs Microsoft.Data.SqlClient at runtime - use runtimes/win version) -->
+    <Reference Include="Microsoft.Data.SqlClient">
+      <HintPath>$(USERPROFILE)\.nuget\packages\microsoft.data.sqlclient\5.2.0\runtimes\win\lib\net8.0\Microsoft.Data.SqlClient.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+
+    <!-- BCrypt -->
+    <Reference Include="BCrypt.Net-Next">
+      <HintPath>$(USERPROFILE)\.nuget\packages\bcrypt.net-next\4.0.3\lib\net6.0\BCrypt.Net-Next.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <!-- Microsoft.Extensions.Logging -->
+    <Reference Include="Microsoft.Extensions.Logging.Abstractions">
+      <HintPath>$(USERPROFILE)\.nuget\packages\microsoft.extensions.logging.abstractions\8.0.0\lib\net8.0\Microsoft.Extensions.Logging.Abstractions.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <!-- Microsoft.Extensions.Configuration -->
+    <Reference Include="Microsoft.Extensions.Configuration.Abstractions">
+      <HintPath>$(USERPROFILE)\.nuget\packages\microsoft.extensions.configuration.abstractions\8.0.0\lib\net8.0\Microsoft.Extensions.Configuration.Abstractions.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <!-- Microsoft.Extensions.DependencyInjection (for IServiceScopeFactory) -->
+    <Reference Include="Microsoft.Extensions.DependencyInjection.Abstractions">
+      <HintPath>$(USERPROFILE)\.nuget\packages\microsoft.extensions.dependencyinjection.abstractions\8.0.0\lib\net8.0\Microsoft.Extensions.DependencyInjection.Abstractions.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <!-- Microsoft.Extensions.Hosting (for BackgroundService) -->
+    <Reference Include="Microsoft.Extensions.Hosting.Abstractions">
+      <HintPath>$(USERPROFILE)\.nuget\packages\microsoft.extensions.hosting.abstractions\8.0.1\lib\net8.0\Microsoft.Extensions.Hosting.Abstractions.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <!-- IdentityModel for JWT token generation in AuthService -->
+    <Reference Include="System.IdentityModel.Tokens.Jwt">
+      <HintPath>$(USERPROFILE)\.nuget\packages\system.identitymodel.tokens.jwt\7.7.1\lib\net8.0\System.IdentityModel.Tokens.Jwt.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="Microsoft.IdentityModel.Tokens">
+      <HintPath>$(USERPROFILE)\.nuget\packages\microsoft.identitymodel.tokens\7.7.1\lib\net8.0\Microsoft.IdentityModel.Tokens.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="Microsoft.IdentityModel.JsonWebTokens">
+      <HintPath>$(USERPROFILE)\.nuget\packages\microsoft.identitymodel.jsonwebtokens\7.7.1\lib\net8.0\Microsoft.IdentityModel.JsonWebTokens.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="Microsoft.IdentityModel.Logging">
+      <HintPath>$(USERPROFILE)\.nuget\packages\microsoft.identitymodel.logging\7.7.1\lib\net8.0\Microsoft.IdentityModel.Logging.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="Microsoft.IdentityModel.Abstractions">
+      <HintPath>$(USERPROFILE)\.nuget\packages\microsoft.identitymodel.abstractions\7.7.1\lib\net8.0\Microsoft.IdentityModel.Abstractions.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <!-- SignalR (for IHubContext interface in ITranscodeProgressNotifier) -->
+    <!-- SignalR is part of ASP.NET Core framework, loaded from shared runtime -->
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\VideoHub.Core\VideoHub.Core.csproj" />
+  </ItemGroup>
+
+</Project>

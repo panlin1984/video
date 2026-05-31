@@ -1,0 +1,12 @@
+/*
+ * VideoHub — Global Styles
+ *
+ * This file is no longer used directly.
+ * All global styles and design tokens are now in:
+ *   - src/styles/variables.css  (design system)
+ *   - src/styles/global.css     (global styles, Element Plus overrides, animations)
+ *
+ * These are imported via main.ts → ./styles/global.css.
+ *
+ * See the new design system for all theming.
+ */

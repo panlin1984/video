@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VideoHub 播放器</title>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.6.16/dist/hls.min.js"></script>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  background: #0c0c14;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  color: #e0e0e0;
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+}
+/* Header */
+.player-header {
+  display: flex; align-items: center; gap: 12px;
+  padding: 10px 24px; background: rgba(15,15,25,0.8);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.player-logo { font-weight: 700; font-size: 17px; color: #6366f1; }
+.player-header a { color: #888; font-size: 12px; text-decoration: none; margin-left: auto; }
+/* Main */
+.player-main {
+  flex: 1; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; padding: 24px;
+}
+.video-wrapper {
+  width: 100%; max-width: 960px; background: #000;
+  border-radius: 8px; overflow: hidden; position: relative;
+}
+.video-wrapper video { width: 100%; display: block; }
+/* Info bar */
+.info-bar {
+  width: 100%; max-width: 960px; display: flex;
+  justify-content: space-between; align-items: center;
+  padding: 12px 0; font-size: 14px;
+}
+.info-title { font-weight: 600; color: #f0f0f5; }
+.info-meta { color: #888; font-size: 12px; }
+/* States */
+.state-box {
+  text-align: center; padding: 60px 20px; color: #888; max-width: 480px;
+}
+.state-box h2 { color: #f0f0f5; margin-bottom: 8px; font-size: 18px; }
+.state-box p { font-size: 13px; line-height: 1.6; }
+.error { color: #ef4444; }
+/* Spin */
+@keyframes spin { to { transform: rotate(360deg); } }
+.spin { display: inline-block; animation: spin 1s linear infinite; margin-right: 6px; }
+</style>
+</head>
+<body>
+
+<div class="player-header">
+  <span class="player-logo">VideoHub</span>
+  <a href="javascript:location.reload()">刷新</a>
+</div>
+
+<div class="player-main">
+  <div class="video-wrapper" id="videoWrapper">
+    <video id="videoPlayer" controls style="display:none"></video>
+    <div class="state-box" id="stateBox">
+      <h2 id="stateTitle">加载中...</h2>
+      <p id="stateMsg">正在获取视频信息</p>
+    </div>
+  </div>
+  <div class="info-bar" id="infoBar" style="display:none">
+    <span class="info-title" id="infoTitle"></span>
+    <span class="info-meta" id="infoMeta"></span>
+  </div>
+</div>
+
+<script>
+// Read ?apikey= & ?video= from URL
+const params = new URLSearchParams(location.search);
+const API_KEY = params.get('apikey');
+const VIDEO_ID = params.get('video');
+const API_BASE = 'http://localhost:5280';
+
+let hls = null;
+
+function showState(title, msg, isError) {
+  document.getElementById('stateTitle').textContent = title;
+  document.getElementById('stateMsg').textContent = msg;
+  document.getElementById('stateTitle').className = isError ? 'error' : '';
+}
+
+async function init() {
+  if (!API_KEY || !VIDEO_ID) {
+    showState('缺少参数', '请在 URL 中提供 apikey 和 video 参数\n示例: player.html?apikey=xxx&video=guid', true);
+    return;
+  }
+
+  try {
+    // Fetch video info via public player API
+    const res = await fetch(`${API_BASE}/api/player/video/${VIDEO_ID}?apikey=${encodeURIComponent(API_KEY)}`);
+    if (!res.ok) {
+      const err = await res.json();
+      throw new Error(err.message || '请求失败');
+    }
+    const video = await res.json();
+
+    document.getElementById('infoTitle').textContent = video.Title;
+    document.getElementById('infoMeta').textContent =
+      `${video.Status} · ${formatViews(video.ViewCount)} 次观看 · ${video.Uploader}`;
+    document.getElementById('infoBar').style.display = 'flex';
+
+    if (video.PlayUrl) {
+      document.getElementById('stateBox').style.display = 'none';
+      initPlayer(video.PlayUrl);
+    } else {
+      showState(statusText(video.Status), video.Message || '视频暂不可播放', video.Status === 'Failed');
+    }
+  } catch (err) {
+    showState('出错了', err.message, true);
+  }
+}
+
+function initPlayer(masterUrl) {
+  const video = document.getElementById('videoPlayer');
+  video.style.display = 'block';
+
+  // Append API key to all HLS requests
+  const sep = masterUrl.includes('?') ? '&' : '?';
+  const urlWithKey = `${masterUrl}${sep}apikey=${encodeURIComponent(API_KEY)}`;
+
+  if (Hls.isSupported()) {
+    hls = new Hls({ enableWorker: false, lowLatencyMode: false });
+    hls.loadSource(urlWithKey);
+    hls.attachMedia(video);
+    hls.on(Hls.Events.ERROR, (evt, data) => {
+      if (data.fatal) {
+        showState('播放错误', `${data.type}: ${data.details}`, true);
+      }
+    });
+  } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
+    video.src = urlWithKey;
+  }
+}
+
+function formatViews(n) {
+  if (!n) return '0'; if (n >= 10000) return (n/10000).toFixed(1)+'万'; return n.toString();
+}
+function statusText(s) {
+  const m = {Pending:'等待转码',Transcoding:'正在转码',Ready:'就绪',Failed:'转码失败'};
+  return m[s]||s;
+}
+
+init();
+</script>
+</body>
+</html>

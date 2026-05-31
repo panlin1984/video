@@ -1,0 +1,100 @@
+/* ===========================================
+   Theme: 赛博朋克 (Cyberpunk)
+   Matrix neon-green — bright #39ff14 on deep black
+   Secondary accent: magenta #ff00ff for contrast
+   =========================================== */
+[data-theme="cyberpunk"] {
+  --font-display: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', Monaco, 'Cascadia Code', monospace;
+
+  --color-bg-primary: #050508;
+  --color-bg-secondary: #0a0a12;
+  --color-bg-tertiary: #111122;
+  --color-bg-elevated: rgba(10, 10, 20, 0.92);
+  --color-bg-glass: rgba(57, 255, 20, 0.02);
+  --color-bg-glass-hover: rgba(57, 255, 20, 0.05);
+  --color-bg-card: rgba(10, 10, 22, 0.95);
+
+  --color-text-primary: #e0ffe0;
+  --color-text-secondary: #88cc88;
+  --color-text-tertiary: #557755;
+  --color-text-inverse: #050508;
+  --color-text-link: #39ff14;
+  --color-text-link-hover: #7aff55;
+
+  --color-accent: #39ff14;
+  --color-accent-hover: #5cff3d;
+  --color-accent-active: #28cc0a;
+  --color-accent-soft: rgba(57, 255, 20, 0.1);
+  --color-accent-glow: rgba(57, 255, 20, 0.4);
+
+  --color-success: #39ff14;
+  --color-success-soft: rgba(57, 255, 20, 0.12);
+  --color-warning: #ffcc00;
+  --color-warning-soft: rgba(255, 204, 0, 0.12);
+  --color-danger: #ff1177;
+  --color-danger-soft: rgba(255, 17, 119, 0.12);
+  --color-info: #39ff14;
+  --color-info-soft: rgba(57, 255, 20, 0.1);
+
+  --color-surface: rgba(57, 255, 20, 0.04);
+  --color-surface-hover: rgba(57, 255, 20, 0.08);
+  --color-border: rgba(57, 255, 20, 0.1);
+  --color-border-hover: rgba(255, 0, 255, 0.2);
+  --color-border-active: rgba(57, 255, 20, 0.45);
+
+  --shadow-xs: 0 1px 2px rgba(57, 255, 20, 0.06);
+  --shadow-sm: 0 1px 4px rgba(57, 255, 20, 0.1);
+  --shadow-md: 0 4px 16px rgba(57, 255, 20, 0.15);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.5);
+  --shadow-xl: 0 16px 48px rgba(0, 0, 0, 0.7);
+  --shadow-glow: 0 0 24px rgba(57, 255, 20, 0.35);
+  --shadow-glow-sm: 0 0 12px rgba(255, 0, 255, 0.2);
+
+  /* Element Plus */
+  --el-color-primary: #39ff14;
+  --el-color-primary-light-3: #5cff3d;
+  --el-color-primary-light-5: rgba(57, 255, 20, 0.35);
+  --el-color-primary-light-7: rgba(57, 255, 20, 0.22);
+  --el-color-primary-light-8: rgba(57, 255, 20, 0.15);
+  --el-color-primary-light-9: rgba(57, 255, 20, 0.08);
+  --el-color-primary-dark-2: #28cc0a;
+
+  --el-bg-color: var(--color-bg-primary);
+  --el-bg-color-overlay: var(--color-bg-tertiary);
+  --el-bg-color-page: var(--color-bg-secondary);
+  --el-text-color-primary: var(--color-text-primary);
+  --el-text-color-regular: var(--color-text-secondary);
+  --el-text-color-secondary: var(--color-text-tertiary);
+  --el-text-color-placeholder: var(--color-text-tertiary);
+  --el-text-color-disabled: rgba(57, 255, 20, 0.12);
+  --el-color-white: var(--color-bg-tertiary);
+  --el-color-black: #e0ffe0;
+
+  --el-border-color: var(--color-border);
+  --el-border-color-light: var(--color-border);
+  --el-border-color-lighter: rgba(57, 255, 20, 0.03);
+  --el-border-color-extra-light: rgba(57, 255, 20, 0.015);
+  --el-fill-color: var(--color-surface);
+  --el-fill-color-light: var(--color-surface-hover);
+  --el-fill-color-lighter: rgba(57, 255, 20, 0.015);
+  --el-fill-color-blank: var(--color-bg-tertiary);
+  --el-fill-color-dark: rgba(57, 255, 20, 0.1);
+
+  --el-menu-hover-bg-color: rgba(57, 255, 20, 0.06);
+  --el-menu-active-color: #39ff14;
+  --el-table-header-bg-color: rgba(57, 255, 20, 0.015);
+  --el-table-row-hover-bg-color: rgba(57, 255, 20, 0.04);
+  --el-card-bg-color: var(--color-bg-card);
+  --el-dialog-bg-color: var(--color-bg-tertiary);
+  --el-popup-bg-color: var(--color-bg-tertiary);
+  --el-popover-bg-color: var(--color-bg-tertiary);
+  --el-message-bg-color: var(--color-bg-tertiary);
+  --el-notification-bg-color: var(--color-bg-tertiary);
+  --el-input-bg-color: var(--color-surface);
+  --el-select-bg-color: var(--color-surface);
+  --el-select-dropdown-bg-color: var(--color-bg-tertiary);
+  --el-pagination-button-bg-color: var(--color-surface);
+  --el-pagination-hover-bg-color: var(--color-surface-hover);
+  --el-pagination-button-disabled-bg-color: transparent;
+}
